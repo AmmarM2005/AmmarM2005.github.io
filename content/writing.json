@@ -1,8 +1,19 @@
 {
   "papers": [
     {
+      "title": "Design and Evaluation of Phase Frequency Detectors for All-Digital PLL in 180nm Technology",
+      "authors": "Ammar Maheshwarwala; Vansh Yadav; Hardik Deshpande; Pavan Kushwah; Alpana Deshmukh",
+      "venue": "2026 IEEE International Conference for Convergence in Computing Technology (I3CTCON)",
+      "year": "2026",
+      "status": "Co-author",
+      "url": "https://ieeexplore.ieee.org/document/11507774",
+      "pdf": "/uploads/PFD_180nm.pdf",
+      "abstract": "",
+      "images": []
+    },
+    {
       "title": "Domain-Driven Stacking Ensemble for Water Quality Classification",
-      "authors": "",
+      "authors": "Ammar Maheshwarwala, Hardik Deshpande, Anagha Chougaonkar, Jyoti Pipariya",
       "venue": "InCITe 2026 · Amity University, Noida",
       "year": "2026",
       "status": "Presented",
@@ -12,20 +23,18 @@
       "images": []
     },
     {
-      "title": "Phase Frequency Detector Architectures in 180 nm CMOS: A Comparative Study",
-      "authors": "",
-      "venue": "",
-      "year": "2026",
-      "status": "Co-author",
-      "url": "",
-      "pdf": "",
-      "abstract": "",
-      "images": []
+      "title": "Body-Focused Repetitive Behaviors Detection Through LightGBM Classifier",
+      "authors": "Anagha Chougaonkar; Jyoti Pipariya; Mukesh Kumar Mishra; Hardik Deshpande; Ammar Maheshwarwala",
+      "venue": "2025 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT)",
+      "year": "2025",
+      "status": "Published",
+      "url": "https://ieeexplore.ieee.org/document/11350328",
+      "pdf": "/uploads/Final_Research_Paper_BFRB.pdf",
+      "abstract": ""
     }
   ],
   "articles": [
     {
-      "slug": "how-this-site-is-built",
       "title": "How this site is built",
       "date": "2026-12-12",
       "summary": "A zero-build portfolio: one data file, a canvas for the artwork, and a one-command way to publish.",
@@ -33,9 +42,10 @@
         "web",
         "meta"
       ],
+      "pdf": "",
       "url": "",
       "body": "This site is plain HTML, CSS and JavaScript — no framework and no build step.\n\n## One source of truth\n\nEverything on the page is generated from `data.js` and `content.js`. The same data produces the Markdown shown in **Agent View**, so humans and AI agents always see identical content.\n\n## The artwork\n\nThe header and footer are drawn on an HTML5 canvas by rejection-sampling dots from a density field (a wafer, a FinFET cross-section, an oscilloscope trace) with a fixed random seed.\n\n## Publishing\n\nA small Node script asks for a title and a file, updates `content.js`, and pushes to GitHub.\n\n- `node tools/add.js paper`\n- `node tools/add.js article`\n\nThis is a sample post — replace or delete it.",
-      "pdf": ""
+      "slug": "how-this-site-is-built"
     }
   ]
 }
