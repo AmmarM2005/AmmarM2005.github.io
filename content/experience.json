@@ -6,7 +6,13 @@
       "date": "May – Jul 2026",
       "detail": "Analysed ferroelectric NCFETs in Sentaurus TCAD under Dr. Gaurav Kaushal: derived a p-channel device from the n-channel design, tuned gate work function for a target off-current, built MFIS/MFMIS FinFET and nanowire variants and an NCFET biosensor, and simulated an inverter in Cadence Virtuoso from LUT device models.",
       "images": [],
-      "files": []
+      "files": [
+        {
+          "label": "NCFET Internship Report",
+          "file": "/uploads/Internship Report NCFET.pdf"
+        }
+      ],
+      "links": []
     },
     {
       "org": "Acropolis Institute (AITR)",
@@ -14,7 +20,13 @@
       "date": "2026",
       "detail": "Took designs from 4-bit counters to a pipelined 8-bit ALU through Xcelium simulation, Genus synthesis, Modus DFT and Innovus place-and-route on the 45 nm gsclib045 library, with Prof. Minakshi Halder.",
       "images": [],
-      "files": []
+      "files": [
+        {
+          "label": "Cadence Tools Internship Report",
+          "file": "/uploads/main.pdf"
+        }
+      ],
+      "links": []
     },
     {
       "org": "IEEE Student Branch, AITR",
@@ -22,17 +34,19 @@
       "date": "2024 – 2026",
       "detail": "Organised technical workshops and VLSI / embedded-systems seminars.",
       "images": [],
-      "files": []
+      "files": [],
+      "links": []
     }
   ],
   "education": [
     {
-      "detail": "",
       "org": "Acropolis Institute of Technology & Research, Indore",
       "role": "B.Tech, Electronics & Communication Engineering",
       "date": "2023 – 2027",
+      "detail": "",
       "images": [],
-      "files": []
+      "files": [],
+      "links": []
     }
   ]
 }
