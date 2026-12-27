@@ -18,11 +18,13 @@ I like building things from scratch until I understand them — a RISC-V process
 
 Analysed ferroelectric NCFETs in Sentaurus TCAD under Dr. Gaurav Kaushal: derived a p-channel device from the n-channel design, tuned gate work function for a target off-current, built MFIS/MFMIS FinFET and nanowire variants and an NCFET biosensor, and simulated an inverter in Cadence Virtuoso from LUT device models.
 
+- NCFET Internship Report: uploads/Internship Report NCFET.pdf
 ### Acropolis Institute (AITR) — Cadence EDA Internship · RTL to GDSII
 *2026*
 
 Took designs from 4-bit counters to a pipelined 8-bit ALU through Xcelium simulation, Genus synthesis, Modus DFT and Innovus place-and-route on the 45 nm gsclib045 library, with Prof. Minakshi Halder.
 
+- Cadence Tools Internship Report: uploads/main.pdf
 ### IEEE Student Branch, AITR — Secretary, later Advisor
 *2024 – 2026*
 
