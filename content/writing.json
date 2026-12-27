@@ -1,0 +1,41 @@
+{
+  "papers": [
+    {
+      "title": "Domain-Driven Stacking Ensemble for Water Quality Classification",
+      "authors": "",
+      "venue": "InCITe 2026 · Amity University, Noida",
+      "year": "2026",
+      "status": "Presented",
+      "url": "",
+      "pdf": "",
+      "abstract": "",
+      "images": []
+    },
+    {
+      "title": "Phase Frequency Detector Architectures in 180 nm CMOS: A Comparative Study",
+      "authors": "",
+      "venue": "",
+      "year": "2026",
+      "status": "Co-author",
+      "url": "",
+      "pdf": "",
+      "abstract": "",
+      "images": []
+    }
+  ],
+  "articles": [
+    {
+      "slug": "how-this-site-is-built",
+      "title": "How this site is built",
+      "date": "2026-12-12",
+      "summary": "A zero-build portfolio: one data file, a canvas for the artwork, and a one-command way to publish.",
+      "tags": [
+        "web",
+        "meta"
+      ],
+      "url": "",
+      "body": "This site is plain HTML, CSS and JavaScript — no framework and no build step.\n\n## One source of truth\n\nEverything on the page is generated from `data.js` and `content.js`. The same data produces the Markdown shown in **Agent View**, so humans and AI agents always see identical content.\n\n## The artwork\n\nThe header and footer are drawn on an HTML5 canvas by rejection-sampling dots from a density field (a wafer, a FinFET cross-section, an oscilloscope trace) with a fixed random seed.\n\n## Publishing\n\nA small Node script asks for a title and a file, updates `content.js`, and pushes to GitHub.\n\n- `node tools/add.js paper`\n- `node tools/add.js article`\n\nThis is a sample post — replace or delete it.",
+      "pdf": ""
+    }
+  ]
+}

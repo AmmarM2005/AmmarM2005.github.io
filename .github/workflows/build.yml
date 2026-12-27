@@ -1,0 +1,23 @@
+# After every edit to content/ (made in the online editor or by hand), refresh the generated files:
+# content/bundle.js (offline fallback), index.md and llms.txt (what AI agents read).
+name: Refresh generated files
+on:
+  push:
+    branches: [main]
+    paths: ["content/*.json"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node tools/build.js
+      - name: Commit if anything changed
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add content/bundle.js index.md llms.txt
+          git diff --cached --quiet || (git commit -m "Refresh generated files" && git push)

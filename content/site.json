@@ -1,0 +1,156 @@
+{
+  "name": "Ammar Maheshwarwala",
+  "headline": "From Device Physics to GDSII.",
+  "email": "ammarm5002@gmail.com",
+  "location": "Indore, India",
+  "status": "Open to MS & research roles, Fall 2027",
+  "bio": [
+    "I'm a final-year B.Tech Electronics & Communication Engineering student at Acropolis Institute of Technology & Research, Indore, graduating in June 2027. I work across the whole stack of a chip: simulating ferroelectric negative-capacitance transistors in Sentaurus TCAD, writing RTL for RISC-V cores, and pushing designs through RTL-to-GDSII flows in Cadence and OpenROAD.",
+    "I like building things from scratch until I understand them — a RISC-V processor that plays Snake over UART, an open-source chip-design toolkit, a device simulator in Julia. Right now I'm preparing for GATE 2027 (EC) and Master's programs in microelectronics."
+  ],
+  "links": {
+    "github": "https://github.com/TheAmmarM",
+    "githubPractice": "https://github.com/AmmarM2005",
+    "linkedin": "",
+    "scholar": "",
+    "cv": ""
+  },
+  "setup": {
+    "intro": "My dual-boot workstation and lab tools for device simulation, digital design and scientific computing.",
+    "host": "ammar@cyborg15",
+    "readout": [
+      {
+        "k": "OS",
+        "v": "Ubuntu 22.04 LTS · Windows"
+      },
+      {
+        "k": "Host",
+        "v": "MSI Cyborg 15 AI A1VEK"
+      },
+      {
+        "k": "CPU",
+        "v": "Intel Core Ultra 5 125H"
+      },
+      {
+        "k": "GPU",
+        "v": "RTX 4050 Laptop · 6 GB"
+      },
+      {
+        "k": "Memory",
+        "v": "16 GB"
+      },
+      {
+        "k": "Disk",
+        "v": "1 TB NVMe"
+      },
+      {
+        "k": "Shell",
+        "v": "zsh · tmux"
+      },
+      {
+        "k": "DE",
+        "v": "GNOME 42 · Wayland"
+      },
+      {
+        "k": "FPGA",
+        "v": "Digilent Basys 3 · Artix-7"
+      }
+    ],
+    "groups": [
+      {
+        "label": "Ubuntu · open-source EDA",
+        "items": [
+          "OpenROAD-flow-scripts",
+          "Xschem · ngspice · Magic",
+          "Icarus Verilog · GTKWave",
+          "Julia · Python",
+          "Qiskit · PennyLane"
+        ]
+      },
+      {
+        "label": "Lab servers · commercial EDA",
+        "items": [
+          "Synopsys Sentaurus TCAD",
+          "Cadence Xcelium · Genus · Modus",
+          "Cadence Innovus · Virtuoso"
+        ]
+      },
+      {
+        "label": "Windows · FPGA & dev",
+        "items": [
+          "Xilinx Vivado",
+          "VS Code · MSYS2",
+          "CLion · PyCharm",
+          "Ollama (local LLMs)"
+        ]
+      },
+      {
+        "label": "Knowledge stack",
+        "items": [
+          "Obsidian",
+          "Zotero",
+          "Anki",
+          "Notion"
+        ]
+      }
+    ],
+    "focus": [
+      "RTL-to-GDSII & RISC-V",
+      "Ferroelectric devices",
+      "GATE 2027 (EC)"
+    ]
+  },
+  "github": {
+    "accounts": [
+      {
+        "user": "TheAmmarM",
+        "label": "Flagship"
+      },
+      {
+        "user": "AmmarM2005",
+        "label": "Practice"
+      }
+    ],
+    "hide": [
+      "Physics",
+      "Mathematics",
+      "Chemistry",
+      "Scripting"
+    ],
+    "fallback": [
+      {
+        "owner": "TheAmmarM",
+        "name": "Kaggle-Project-CMI_Sensor"
+      },
+      {
+        "owner": "AmmarM2005",
+        "name": "FPGA_Programming_using_Verilog"
+      },
+      {
+        "owner": "AmmarM2005",
+        "name": "System_Verilog_Practice"
+      },
+      {
+        "owner": "AmmarM2005",
+        "name": "Python_Programming"
+      },
+      {
+        "owner": "AmmarM2005",
+        "name": "Cpp-Programs"
+      },
+      {
+        "owner": "AmmarM2005",
+        "name": "C-Programming-Practice"
+      },
+      {
+        "owner": "AmmarM2005",
+        "name": "Matlab_GNUOctave_Programming"
+      }
+    ]
+  },
+  "card": {
+    "role": "B.Tech ECE · VLSI & Device Simulation",
+    "intro": "Final-year ECE student working from device physics to GDSII: TCAD, RTL and physical design.",
+    "photo": ""
+  }
+}

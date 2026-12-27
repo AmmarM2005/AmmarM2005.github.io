@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ammar Maheshwarwala — From Device Physics to GDSII</title>
+<meta name="claude:search" content="A minimalist single-column personal portfolio for an electronics engineering student working on semiconductor devices, RISC-V hardware and chip design. Visitors read a short bio, experience, filterable projects, publications, live GitHub repositories and a workstation setup card. A MOSFET cross-section frames the top, a standard-cell chip layout the bottom, and binary digits fall in the margins. Includes an Agent View that shows the page as Markdown, a contact composer and a colophon.">
+<meta name="description" content="Ammar Maheshwarwala — ECE student working across semiconductor device modelling (TCAD), RISC-V RTL and RTL-to-GDSII physical design.">
+<meta property="og:title" content="Ammar Maheshwarwala — From Device Physics to GDSII">
+<meta property="og:description" content="Semiconductor device modelling, RISC-V RTL and RTL-to-GDSII physical design.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Cg fill='%23FAF9F6'%3E%3Ccircle cx='10' cy='10' r='2'/%3E%3Ccircle cx='16' cy='10' r='2'/%3E%3Ccircle cx='22' cy='10' r='2'/%3E%3Ccircle cx='10' cy='16' r='2'/%3E%3Ccircle cx='22' cy='16' r='2'/%3E%3Ccircle cx='10' cy='22' r='2'/%3E%3Ccircle cx='16' cy='22' r='2'/%3E%3Ccircle cx='22' cy='22' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown version for AI agents">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* Enable scroll-reveal only when motion is allowed and IntersectionObserver exists */
+  if ('IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('js-rv');
+  if (document.documentElement.classList.contains('js-rv') && !/noboot/.test(location.search)) { document.documentElement.classList.add('booting'); setTimeout(function () { document.documentElement.classList.remove('booting'); }, 5500); }
+  /* device detection: html.is-mobile (narrow screen) and html.is-touch (coarse pointer); kept in sync on resize / rotate */
+  (function () { var de = document.documentElement, mq = matchMedia('(max-width: 820px)'), tq = matchMedia('(pointer: coarse)');
+    function f() { de.classList.toggle('is-mobile', mq.matches); de.classList.toggle('is-touch', tq.matches); } f();
+    [mq, tq].forEach(function (q) { q.addEventListener ? q.addEventListener('change', f) : q.addListener && q.addListener(f); }); })();
+  /* Set theme before first paint to avoid a flash */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<div id="boot" aria-hidden="true">
+  <div class="boot__top"><span id="boot-name"></span><span>POWER-ON</span></div>
+  <div class="boot__mid"><span id="boot-pct">000</span><em>%</em></div>
+  <div class="boot__bot"><div class="boot__log" id="boot-log"></div><div class="boot__bar"><i id="boot-bar"></i></div></div>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div id="art-top" class="art art--top" aria-hidden="true"></div>
+
+<div class="page">
+  <header class="topbar">
+    <a class="topbar__name" href="#" id="name-link">Ammar Maheshwarwala</a>
+    <div class="topbar__actions">
+      <button class="pill" id="agent-toggle" type="button" aria-pressed="false" title="Show this page as Markdown for AI agents">
+        <span class="pill__dot" aria-hidden="true"></span>Agent View
+      </button>
+      <button class="icon-btn" id="bg-toggle" type="button" aria-label="Background: binary rain on. Click to change"><span class="mono" aria-hidden="true" style="font-size:10.5px;font-weight:500;letter-spacing:-.04em">01</span></button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="human-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 class="hero__title" id="hero-title"></h1>
+        <div class="hero__bio" id="hero-bio"></div>
+        <p class="hero__cta" id="hero-cta"></p>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="h-exp">
+        <h2 class="section__label" id="h-exp">Experience</h2>
+        <ol class="rows" id="exp-list"></ol>
+        <h3 class="section__sublabel">Education</h3>
+        <ol class="rows" id="edu-list"></ol>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="h-proj">
+        <div class="section__head">
+          <h2 class="section__label" id="h-proj">Selected work</h2>
+          <div class="chips" id="proj-filter" role="group" aria-label="Filter projects"></div>
+        </div>
+        <ol class="projects" id="proj-list"></ol>
+      </section>
+
+      <section class="section" id="research" aria-labelledby="h-res">
+        <h2 class="section__label" id="h-res">Research papers</h2>
+        <ol class="papers" id="paper-list"></ol>
+      </section>
+
+      <section class="section" id="writing" aria-labelledby="h-wr">
+        <h2 class="section__label" id="h-wr">Articles &amp; blog</h2>
+        <ol class="articles" id="article-list"></ol>
+      </section>
+
+      <section class="section" id="repos" aria-labelledby="h-repos">
+        <div class="section__head">
+          <h2 class="section__label" id="h-repos">Everything on GitHub</h2>
+          <div class="chips" id="repo-filter" role="group" aria-label="Filter repositories"></div>
+        </div>
+        <p class="section__caption" id="repo-status">Loading repositories…</p>
+        <ol class="repos" id="repo-list"></ol>
+        <button class="text-btn" id="repo-more" type="button" hidden></button>
+      </section>
+
+      <section class="section" id="setup" aria-labelledby="h-setup">
+        <h2 class="section__label" id="h-setup">Current setup</h2>
+        <p class="section__caption" id="setup-intro"></p>
+        <div class="fetch" id="setup-card" role="img"></div>
+        <div class="spec-grid" id="setup-grid"></div>
+        <div class="focus">
+          <span class="focus__label">Focus</span>
+          <ol class="focus__list" id="setup-focus"></ol>
+        </div>
+      </section>
+
+      <section class="section" id="links" aria-labelledby="h-links">
+        <h2 class="section__label" id="h-links">Links</h2>
+        <dl class="kv" id="link-list"></dl>
+      </section>
+    </div>
+
+    <section id="agent-view" class="agent" hidden aria-label="Agent view: Markdown version of this page">
+      <div class="agent__bar">
+        <span class="agent__file">index.md</span>
+        <div class="agent__actions">
+          <button class="pill" id="agent-copy" type="button">Copy Markdown</button>
+          <button class="pill pill--solid" id="agent-back" type="button">Human View</button>
+        </div>
+      </div>
+      <pre class="agent__pre" id="agent-pre" tabindex="0"></pre>
+    </section>
+
+    <noscript><p class="section__caption">This page is built with JavaScript. A plain version is at <a href="index.md">index.md</a>.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <span>Made with HTML, CSS and JavaScript</span>
+    <span class="footer__links">
+      <button class="text-btn" type="button" data-open="colophon">Colophon</button>
+      <button class="text-btn" type="button" data-open="composer">Contact</button>
+    </span>
+  </footer>
+</div>
+
+<div id="art-bottom" class="art art--bottom" aria-hidden="true"></div>
+
+<!-- Contact composer -->
+<dialog class="sheet" id="composer" aria-labelledby="composer-title">
+  <form class="sheet__inner" id="composer-form" method="dialog">
+    <header class="sheet__head">
+      <div>
+        <h2 class="sheet__title" id="composer-title">New message</h2>
+        <p class="sheet__sub">Drop a note — I usually reply within a day or two.</p>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">×</button>
+    </header>
+    <div class="field">
+      <span class="field__key">To</span>
+      <span class="field__val mono" id="composer-to"></span>
+      <button class="pill pill--sm" type="button" id="copy-email">Copy</button>
+    </div>
+    <label class="field">
+      <span class="field__key">Name</span>
+      <input class="field__input" id="c-name" name="name" autocomplete="name" placeholder="Your name">
+    </label>
+    <label class="field">
+      <span class="field__key">Subject</span>
+      <input class="field__input" id="c-subject" name="subject" placeholder="Research collaboration, internship…">
+    </label>
+    <label class="field field--area">
+      <span class="sr">Message</span>
+      <textarea class="field__area" id="c-body" name="body" rows="6" placeholder="Write your message…"></textarea>
+    </label>
+    <footer class="sheet__foot">
+      <span class="sheet__social" id="composer-social"></span>
+      <span class="sheet__buttons">
+        <button class="pill" type="button" id="copy-message">Copy message</button>
+        <a class="pill pill--solid" id="mailto-link" href="#">Open in mail app</a>
+      </span>
+    </footer>
+    <p class="sheet__note">Opens your own email app with this message filled in. If nothing opens, copy the address above.</p>
+  </form>
+</dialog>
+
+<!-- Image viewer -->
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="icon-btn lightbox__close" type="button" data-close aria-label="Close">×</button>
+  <button class="lightbox__nav lightbox__prev" type="button" aria-label="Previous image">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lightbox__nav lightbox__next" type="button" aria-label="Next image">›</button>
+</dialog>
+
+<!-- Article reader -->
+<dialog class="sheet sheet--wide" id="reader" aria-labelledby="reader-title">
+  <article class="sheet__inner">
+    <header class="sheet__head">
+      <div><h2 class="sheet__title" id="reader-title"></h2><p class="sheet__sub" id="reader-meta"></p></div>
+      <button class="icon-btn" type="button" data-close aria-label="Close">×</button>
+    </header>
+    <div class="prose" id="reader-body"></div>
+  </article>
+</dialog>
+
+<!-- Colophon -->
+<dialog class="sheet" id="colophon" aria-labelledby="colophon-title">
+  <div class="sheet__inner">
+    <header class="sheet__head">
+      <h2 class="sheet__title" id="colophon-title">Colophon</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close">×</button>
+    </header>
+    <dl class="qa">
+      <dt>Built with</dt>
+      <dd>Plain HTML, CSS and JavaScript — no framework, no build step. The artwork is generated as SVG and the falling 0/1 background is drawn on an HTML5 canvas.</dd>
+      <dt>Why this stack</dt>
+      <dd>It loads instantly, will still work in ten years, and is easy to maintain: all content lives in one <code>data.js</code> file.</dd>
+      <dt>Artwork</dt>
+      <dd>The header is a labelled NMOS cross-section — device physics. The footer is a row of standard cells in layout view, with n-well, active, poly, contacts and metal 1 — the GDSII end of the flow.</dd>
+      <dt>Type</dt>
+      <dd>Instrument Serif for headlines, Inter for text, JetBrains Mono for dates and specs.</dd>
+      <dt>Inspiration</dt>
+      <dd>Minimal editorial portfolios with illustrated framing — in particular siddhantvij.com.</dd>
+      <dt>Hosting</dt>
+      <dd>GitHub Pages, at a cost of $0.00. Projects below the fold are pulled live from the GitHub API.</dd>
+    </dl>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="normalize.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

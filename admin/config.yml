@@ -1,0 +1,256 @@
+# Online editor config (Sveltia CMS). Open https://<your-site>/admin/ and sign in with GitHub.
+backend:
+  name: github
+  repo: AmmarM2005/AmmarM2005.github.io   # CHANGE if your repo has a different name
+  branch: main
+
+media_folder: uploads
+public_folder: /uploads
+publish_mode: simple
+site_url: https://ammarm2005.github.io
+display_url: https://ammarm2005.github.io
+locale: en
+
+collections:
+  - name: site
+    label: "Intro, links & setup"
+    description: "Your name, intro text, links, CV and the Current setup section"
+    format: json
+    files:
+      - name: site
+        label: "Intro, links & setup"
+        file: content/site.json
+        fields:
+          - { label: Your name, name: name, widget: string }
+          - { label: Headline (big text on top), name: headline, widget: string, hint: "Keep the words 'Device Physics' in it if you want that part in italics" }
+          - { label: Email shown on the site, name: email, widget: string }
+          - { label: Location, name: location, widget: string }
+          - { label: Open-to status, name: status, widget: string, hint: "Small line under the intro, e.g. Open to MS & research roles, Fall 2027" }
+          - label: Intro paragraphs
+            name: bio
+            widget: list
+            add_to_top: false
+            field: { label: Paragraph, name: p, widget: text }
+          - label: Business card (3D card at the bottom)
+            name: card
+            widget: object
+            required: false
+            fields:
+              - { label: Role line, name: role, widget: string, required: false, hint: "e.g. B.Tech ECE · VLSI & Device Simulation" }
+              - { label: Short intro (2 lines), name: intro, widget: text, required: false }
+              - { label: Your photo, name: photo, widget: image, required: false, choose_url: false, hint: "Square or portrait photo works best" }
+          - label: Links
+            name: links
+            widget: object
+            fields:
+              - { label: GitHub (main), name: github, widget: string, required: false }
+              - { label: GitHub (practice), name: githubPractice, widget: string, required: false }
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
+              - { label: Google Scholar / ORCID, name: scholar, widget: string, required: false }
+              - { label: CV (upload a PDF or paste a link), name: cv, widget: file, required: false, choose_url: true }
+          - label: Current setup section
+            name: setup
+            widget: object
+            fields:
+              - { label: Intro sentence, name: intro, widget: text }
+              - { label: Terminal title (user@host), name: host, widget: string }
+              - label: System readout lines
+                name: readout
+                widget: list
+                summary: "{{fields.k}}: {{fields.v}}"
+                fields:
+                  - { label: Label (OS, CPU…), name: k, widget: string }
+                  - { label: Value, name: v, widget: string }
+              - label: Tool groups
+                name: groups
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Group title, name: label, widget: string }
+                  - { label: Tools, name: items, widget: list, field: { label: Tool, name: t, widget: string } }
+              - { label: Focus areas, name: focus, widget: list, field: { label: Focus, name: f, widget: string } }
+          - label: GitHub repository list
+            name: github
+            widget: object
+            fields:
+              - label: GitHub accounts to show
+                name: accounts
+                widget: list
+                summary: "{{fields.user}}"
+                fields:
+                  - { label: Username, name: user, widget: string }
+                  - { label: Tag (e.g. Flagship, Practice), name: label, widget: string }
+              - { label: Repository names to hide, name: hide, widget: list, required: false, field: { label: Name, name: n, widget: string } }
+              - label: Backup list (shown only if GitHub can't be reached)
+                name: fallback
+                widget: list
+                required: false
+                summary: "{{fields.name}}"
+                fields:
+                  - { label: Owner, name: owner, widget: string }
+                  - { label: Repo name, name: name, widget: string }
+  - name: experience
+    label: "Experience & education"
+    description: "Roles, internships, degrees — with photos and PDFs"
+    format: json
+    files:
+      - name: experience
+        label: "Experience & education"
+        file: content/experience.json
+        fields:
+          - label: Experience (newest first)
+            name: experience
+            widget: list
+            add_to_top: true
+            summary: "{{fields.org}} — {{fields.role}}"
+            fields:
+              - { label: Organisation / institute, name: org, widget: string }
+              - { label: Role / degree, name: role, widget: string }
+              - { label: Dates (free text), name: date, widget: string, hint: "e.g. May – Jul 2026" }
+              - { label: Description, name: detail, widget: text, required: false }
+              - label: Photos
+                name: images
+                widget: list
+                required: false
+                hint: "Screenshots or photos. The first four show as small thumbnails; click opens a viewer."
+                summary: "{{fields.caption}}"
+                fields:
+                  - { label: Photo, name: src, widget: image, required: true, choose_url: false }
+                  - { label: Caption (optional), name: caption, widget: string, required: false }
+              - label: Files (PDF report, README, slides…)
+                name: files
+                widget: list
+                required: false
+                hint: "e.g. Internship report. PDFs open in a viewer on the site."
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Name shown on the site, name: label, widget: string, required: true }
+                  - { label: File, name: file, widget: file, required: true, choose_url: false }
+              - label: Extra links
+                name: links
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Link text, name: label, widget: string }
+                  - { label: Address (https://…), name: url, widget: string }
+          - label: Education
+            name: education
+            widget: list
+            add_to_top: true
+            summary: "{{fields.org}} — {{fields.role}}"
+            fields:
+              - { label: Organisation / institute, name: org, widget: string }
+              - { label: Role / degree, name: role, widget: string }
+              - { label: Dates (free text), name: date, widget: string, hint: "e.g. May – Jul 2026" }
+              - { label: Description, name: detail, widget: text, required: false }
+              - label: Photos
+                name: images
+                widget: list
+                required: false
+                hint: "Screenshots or photos. The first four show as small thumbnails; click opens a viewer."
+                summary: "{{fields.caption}}"
+                fields:
+                  - { label: Photo, name: src, widget: image, required: true, choose_url: false }
+                  - { label: Caption (optional), name: caption, widget: string, required: false }
+              - label: Files (PDF report, README, slides…)
+                name: files
+                widget: list
+                required: false
+                hint: "e.g. Internship report. PDFs open in a viewer on the site."
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Name shown on the site, name: label, widget: string, required: true }
+                  - { label: File, name: file, widget: file, required: true, choose_url: false }
+              - label: Extra links
+                name: links
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Link text, name: label, widget: string }
+                  - { label: Address (https://…), name: url, widget: string }
+  - name: projects
+    label: "Projects"
+    description: "Add or edit projects, photos and reports"
+    format: json
+    files:
+      - name: projects
+        label: "Projects"
+        file: content/projects.json
+        fields:
+          - label: Projects (newest first)
+            name: projects
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Category, name: cat, widget: select, options: [{label: Silicon, value: silicon},{label: Devices, value: devices},{label: ML, value: ml},{label: Tools, value: tools}] }
+              - { label: Status (optional, e.g. In progress), name: status, widget: string, required: false }
+              - { label: Year, name: year, widget: string, hint: "e.g. 2026 or 2026–27" }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Tools / tags, name: tags, widget: list, required: false, field: { label: Tag, name: t, widget: string } }
+              - { label: GitHub repo (owner/name), name: repo, widget: string, required: false, hint: "e.g. AmmarM2005/FPGA_Programming_using_Verilog" }
+              - label: Extra links
+                name: links
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Link text, name: label, widget: string }
+                  - { label: Address (https://…), name: url, widget: string }
+              - label: Photos
+                name: images
+                widget: list
+                required: false
+                hint: "Screenshots or photos. The first four show as small thumbnails; click opens a viewer."
+                summary: "{{fields.caption}}"
+                fields:
+                  - { label: Photo, name: src, widget: image, required: true, choose_url: false }
+                  - { label: Caption (optional), name: caption, widget: string, required: false }
+              - label: Files (PDF report, README, slides…)
+                name: files
+                widget: list
+                required: false
+                hint: "e.g. Internship report. PDFs open in a viewer on the site."
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Name shown on the site, name: label, widget: string, required: true }
+                  - { label: File, name: file, widget: file, required: true, choose_url: false }
+  - name: writing
+    label: "Papers, articles & blog"
+    description: "Research papers, blog posts and PDF articles"
+    format: json
+    files:
+      - name: writing
+        label: "Papers, articles & blog"
+        file: content/writing.json
+        fields:
+          - label: Research papers
+            name: papers
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Authors, name: authors, widget: string, required: false }
+              - { label: Venue / journal / conference, name: venue, widget: string, required: false }
+              - { label: Year, name: year, widget: string, required: false }
+              - { label: Status, name: status, widget: select, options: [Published, Accepted, Under review, Preprint, Presented, Co-author], default: Published }
+              - { label: DOI or link, name: url, widget: string, required: false }
+              - { label: Paper PDF, name: pdf, widget: file, required: false, choose_url: false }
+              - { label: Abstract, name: abstract, widget: text, required: false }
+          - label: Articles & blog posts
+            name: articles
+            widget: list
+            add_to_top: true
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Date, name: date, widget: string, hint: "YYYY-MM-DD, e.g. 2026-12-14" }
+              - { label: One-line summary, name: summary, widget: string, required: false }
+              - { label: Tags, name: tags, widget: list, required: false, field: { label: Tag, name: t, widget: string } }
+              - { label: PDF (upload a PDF instead of writing), name: pdf, widget: file, required: false, choose_url: false }
+              - { label: External link (if the article lives elsewhere), name: url, widget: string, required: false }
+              - { label: Write the article here (optional if you uploaded a PDF), name: body, widget: markdown, required: false }
