@@ -82,7 +82,7 @@ Organised technical workshops and VLSI / embedded-systems seminars.
 
 ## Research papers
 
-- **Design and Evaluation of Phase Frequency Detectors for All-Digital PLL in 180nm Technology** — Ammar Maheshwarwala; Vansh Yadav; Hardik Deshpande; Pavan Kushwah; Alpana Deshmukh, 2026 IEEE International Conference for Convergence in Computing Technology (I3CTCON) (2026) [Co-author] — PDF: uploads/PFD_180nm.pdf — https://ieeexplore.ieee.org/document/11507774
+- **Design and Evaluation of Phase Frequency Detectors for All-Digital PLL in 180nm Technology** — Ammar Maheshwarwala; Vansh Yadav; Hardik Deshpande; Pavan Kushwah; Alpana Deshmukh, 2026 IEEE International Conference for Convergence in Computing Technology (I3CTCON) (2026) [Published] — PDF: uploads/PFD_180nm.pdf — https://ieeexplore.ieee.org/document/11507774
 - **Domain-Driven Stacking Ensemble for Water Quality Classification** — Ammar Maheshwarwala, Hardik Deshpande, Anagha Chougaonkar, Jyoti Pipariya, InCITe 2026 · Amity University, Noida (2026) [Presented]
 - **Body-Focused Repetitive Behaviors Detection Through LightGBM Classifier** — Anagha Chougaonkar; Jyoti Pipariya; Mukesh Kumar Mishra; Hardik Deshpande; Ammar Maheshwarwala, 2025 IEEE International Conference on Intelligent Signal Processing and Effective Communication Technologies (INSPECT) (2025) [Published] — PDF: uploads/Final_Research_Paper_BFRB.pdf — https://ieeexplore.ieee.org/document/11350328
 
